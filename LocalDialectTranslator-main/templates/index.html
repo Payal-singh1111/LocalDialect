@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Translator</title>
+    <link href="../static/style.css" rel="stylesheet">
+</head>
+<body>
+    <h1>🎤 Hindi ---- English Translator</h1>
+    <p>Click the mic, speak in Hindi, and get the English translation instantly.</p>
+
+    <button id="recordBtn">🎤</button>
+
+    <div id="output" style="display:none;">
+        <p><b>Hindi:</b> <span id="hindiText"></span></p>
+        <p><b>English:</b> <span id="englishText"></span></p>
+    </div>
+
+    <script>
+        const recordBtn = document.getElementById("recordBtn");
+        const outputDiv = document.getElementById("output");
+        const hindiTextElem = document.getElementById("hindiText");
+        const englishTextElem = document.getElementById("englishText");
+
+        let mediaRecorder;
+        let audioChunks = [];
+
+        recordBtn.addEventListener("click", async () => {
+            if (!mediaRecorder || mediaRecorder.state === "inactive") {
+                startRecording();
+            } else {
+                stopRecording();
+            }
+        });
+
+        async function startRecording() {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            mediaRecorder = new MediaRecorder(stream);
+            audioChunks = [];
+
+            mediaRecorder.ondataavailable = event => {
+                if (event.data.size > 0) {
+                    audioChunks.push(event.data);
+                }
+            };
+
+            mediaRecorder.onstop = () => {
+                const audioBlob = new Blob(audioChunks, { type: "audio/webm" });
+                sendAudioToServer(audioBlob);
+            };
+
+            mediaRecorder.start();
+            recordBtn.classList.add("recording");
+            recordBtn.textContent = "⏹ Stop";
+        }
+
+        function stopRecording() {
+            mediaRecorder.stop();
+            recordBtn.classList.remove("recording");
+            recordBtn.textContent = "🎤";
+        }
+
+        async function sendAudioToServer(audioBlob) {
+            const formData = new FormData();
+            formData.append("file", audioBlob, "audio.webm");
+
+            const response = await fetch("/translate_audio", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+            if (data.error) {
+                alert(data.error);
+            } else {
+                outputDiv.style.display = "block";
+                hindiTextElem.textContent = data.hindi_text;
+                englishTextElem.textContent = data.english_text;
+            }
+        }
+    </script>
+</body>
+</html>

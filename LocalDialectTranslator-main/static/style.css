@@ -1,0 +1,306 @@
+/* body {
+    font-family: sans-serif;
+    background-color: #f7f7f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  
+  .container {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    width: 400px;
+  }
+  
+  textarea {
+    width: 100%;
+    height: 100px;
+    margin-bottom: 1rem;
+    padding: 10px;
+    font-size: 1rem;
+  }
+  
+  button {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  #output {
+    margin-top: 1rem;
+    font-weight: bold;
+  }
+   */
+
+
+
+   body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f5f5f5;
+    margin-top: 50px;
+}
+button {
+    background-color: #4CAF50;
+    border: none;
+    padding: 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    color: white;
+    font-size: 20px;
+}
+button.recording {
+    background-color: red;
+}
+#output {
+    margin-top: 20px;
+    background: white;
+    padding: 15px;
+    width: 50%;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 8px;
+    text-align: left;
+    box-shadow: 0px 2px 5px rgba(0,0,0,0.2);
+}
+
+
+
+
+*{
+  box-sizing:border-box;
+  padding:0;
+  margin:0;
+}
+
+html,body{
+  height:100%;
+  width:100%;
+}
+.bulb
+{
+  height:300px;
+  width: 300px;
+  border-radius:50%;
+  border:3px solid black;
+  
+}
+
+button{
+  padding:10px 30px;
+  font-size:20px;
+  margin:80px;
+}
+
+#extinct-animals
+{
+  height:10px;
+  box-shadow:0 0 7px;
+  /* padding:10px; */
+  margin:10px;
+  background-color:#81858a;
+
+}
+.card-img-top
+{
+  height:170px;
+}
+div #select{
+  height:500px;
+}
+
+
+/* Hero Section */
+.hero {
+  background-image: url('dodo-background.jpg');
+  background-size: cover;
+  background-position: center;
+  color: rgb(227, 122, 122);
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.hero p {
+  font-size: 1.5rem;
+}
+
+/* Animal Details */
+.animal-details img {
+  border: 5px solid #343a40;
+}
+
+/* Fun Facts Cards */
+.card {
+  border: none;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease-in-out;
+  background-color:#77afaf;
+  height:150px;
+  /* padding:10px;
+  margin:10px; */
+  
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+  background-color: #343a40;
+  color: white;
+}
+
+
+/* //extinct2 */
+
+/* Custom styles for the Woolly Mammoth website */
+
+.bg-image {
+  background-image: url('https://example.com/background.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+header {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+h1, p {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+section#details img {
+  margin-bottom: 20px;
+}
+
+section#video video {
+  border: 5px solid #343a40;
+  border-radius: 10px;
+}
+
+footer {
+  background-color: #343a40;
+}
+
+/* <----dinosaur---> */
+
+/* Hero Section */
+.hero {
+  background: url('https://via.placeholder.com/1200x800') center center/cover no-repeat;
+  height: 100vh;
+  color: white;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  font-weight: bold;
+}
+
+.hero p {
+  font-size: 1.5rem;
+}
+
+.btn-lg {
+  padding: 10px 30px;
+}
+
+/* Info Section */
+#dino-info h2 {
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+#dino-info ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+#dino-info ul li {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+/* Footer */
+footer {
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
+
+/* .cont p{
+  text-decoration:none;
+
+} */
+
+
+.registration-container{
+  background-color:transparent;
+  border:1px solid black;
+  box-shadow:0 0 10px;
+  padding:10px;
+  width:50%;
+}
+
+.botn
+{
+  display:flex;
+  justify-content:center;
+  
+}
+
+#sub
+{
+  box-shadow:0 0 10px;  
+  background: #000;
+  color:white;
+}
+
+.regi-style{
+  /* background-image:url("animal.jpg"); */
+  background:linear-gradient(to top , rgb(133, 133, 207),rgb(179, 233, 241));
+
+}
+
+.container{
+  /* display:flex;
+  justify-content:center; */
+  margin:10px;
+  padding:10px;
+  display:flex;
+  justify-content:center;
+  /* align-items:center; */
+  
+
+}
+
+.formation{
+  padding:5%;
+  margin:5%;
+  background:linear-gradient(to bottom , rgb(124, 167, 160),rgb(197, 146, 201));
+  box-shadow:0 0 10px black;
+  border-radius:30px;
+  
+}
+
+
+.form-signup
+{
+background:linear-gradient(to right, rgb(111, 225, 202),rgb(122, 26, 106));
+}
+
